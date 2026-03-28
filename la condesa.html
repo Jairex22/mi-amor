@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #0a0a0a, #1a001a);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Fondo estrellas */
+canvas {
+    position: fixed;
+    top: 0;
+    z-index: -1;
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+/* Texto romántico */
+.title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff4d6d, #ff99ac);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-romantic {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* Secciones */
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Tarjetas */
+.card-love {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+}
+
+/* Imagen */
+.img-love {
+    width: 100%;
+    border-radius: 20px;
+    transition: 0.5s;
+}
+
+.img-love:hover {
+    transform: scale(1.05);
+}
+
+/* Botón */
+.btn-love {
+    background: linear-gradient(45deg, #ff4d6d, #ff99ac);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    color: white;
+    box-shadow: 0 0 20px #ff4d6d;
+    transition: 0.3s;
+}
+
+.btn-love:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- HERO -->
+<div class="container hero">
+<div class="row justify-content-center">
+<div class="col-md-8">
+<h1 class="title">Para Ti 💖</h1>
+<p class="text-romantic">
+Desde el momento en que llegaste a mi vida, todo cambió.  
+Los días se volvieron más brillantes, las noches más tranquilas  
+y mi corazón encontró un hogar en ti.
+</p>
+<button class="btn-love mt-3">Te Amo</button>
+</div>
+</div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="container section">
+<div class="row align-items-center">
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2" class="img-love">
+</div>
+<div class="col-md-6 card-love">
+<h2>Un Amor Infinito ✨</h2>
+<p class="text-romantic">
+No hay palabras suficientes para describir lo que siento por ti.  
+Eres mi paz en medio del caos, mi alegría en los días grises  
+y la razón por la que sonrío sin motivo.
+
+Contigo aprendí que el amor verdadero no se busca,  
+simplemente llega… y cuando llega, lo cambia todo.
+</p>
+</div>
+</div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="container section">
+<div class="row align-items-center">
+<div class="col-md-6 card-love">
+<h2>Eres Mi Todo 💫</h2>
+<p class="text-romantic">
+Eres mi pensamiento favorito,  
+mi lugar seguro y mi persona especial.
+
+Si pudiera elegir de nuevo,  
+te elegiría una y otra vez,  
+sin dudarlo… sin pensarlo…  
+porque eres tú quien hace que mi mundo tenga sentido.
+</p>
+</div>
+<div class="col-md-6">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" class="img-love">
+</div>
+</div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="container section text-center">
+<div class="col-md-8 mx-auto card-love">
+<h2>Siempre Tú ❤️</h2>
+<p class="text-romantic">
+Prometo cuidarte, respetarte y amarte en cada etapa de la vida.  
+Prometo estar contigo en los momentos felices  
+y también en los difíciles.
+
+Porque amar no es solo decir “te amo”,  
+es demostrarlo cada día…  
+y yo quiero hacerlo contigo, siempre.
+</p>
+</div>
+</div>
+
+<script>
+// ====== ESTRELLAS ======
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 200; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+}
+
+function animateStars() {
+    stars.forEach(star => {
+        star.y += 0.2;
+        if (star.y > canvas.height) star.y = 0;
+    });
+
+    drawStars();
+    requestAnimationFrame(animateStars);
+}
+
+animateStars();
+
+// ====== GSAP ======
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from(".title", {
+    opacity: 0,
+    y: 80,
+    duration: 2
+});
+
+gsap.utils.toArray(".card-love, .img-love").forEach(el => {
+    gsap.from(el, {
+        scrollTrigger: {
+            trigger: el,
+            start: "top 80%"
+        },
+        opacity: 0,
+        y: 100,
+        duration: 1.5
+    });
+});
+</script>
+
+</body>
+</html>
